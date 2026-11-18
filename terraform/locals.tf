@@ -23,6 +23,8 @@ locals {
       capacity_type              = ng.capacity_type != null ? ng.capacity_type : "ON_DEMAND"
       iam_role_arn               = ng.iam_role_arn != null ? ng.iam_role_arn : aws_iam_role.cluster_iam_role.arn
       launch_template_id       = ng.launch_template_id != null ? ng.launch_template_id : aws_launch_template.node_group_launch_template.id
+      # Pin to the newest template version so an AMI change in the launch template rolls the nodes
+      launch_template_version  = ng.launch_template_id != null ? null : tostring(aws_launch_template.node_group_launch_template.latest_version)
       enable_bootstrap_user_data = true
       iam_role_additional_policies = { AmazonEBSCSIDriverPolicy = "arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy" }
       pre_bootstrap_user_data    = <<-EOT
